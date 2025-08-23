@@ -47,13 +47,13 @@ def get_db():
 def create_user(user: UserCreate, db: SessionLocal = Depends(get_db)):
     return create_user_service(user, db)
 
-# @app.get("/users/", response_model=List[UserResponse])
-# def get_users(db: SessionLocal = Depends(get_db)):
-#     return get_users_service(db)
+@app.get("/users/", response_model=List[UserResponse])
+def get_users(db: SessionLocal = Depends(get_db)):
+    return get_users_service(db)
 
-# @app.get("/users/{user_id}", response_model=UserResponse)
-# def get_user_by_id(user_id: int, db: SessionLocal = Depends(get_db)):
-#     return get_user_by_id_service(user_id, db)
+@app.get("/users/{user_id}", response_model=UserResponse)
+def get_user_by_id(user_id: int, db: SessionLocal = Depends(get_db)):
+    return get_user_by_id_service(user_id, db)
 
 if __name__ == "__main__":
     SERVER_PORT = int(os.getenv("PORT", 8000))
