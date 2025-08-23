@@ -1,3 +1,4 @@
+import uvicorn
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
@@ -53,3 +54,7 @@ def create_user(user: UserCreate, db: SessionLocal = Depends(get_db)):
 # @app.get("/users/{user_id}", response_model=UserResponse)
 # def get_user_by_id(user_id: int, db: SessionLocal = Depends(get_db)):
 #     return get_user_by_id_service(user_id, db)
+
+if __name__ == "__main__":
+    SERVER_PORT = int(os.getenv("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=SERVER_PORT)
